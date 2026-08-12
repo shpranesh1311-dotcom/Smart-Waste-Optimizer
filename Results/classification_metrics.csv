@@ -1,0 +1,5 @@
+"Model","Accuracy","Precision","Recall","F1_Score","AUC"
+"Logistic_Regression",0.8844,0.8857,0.8052,0.8435,0.9273
+"Decision_Tree",0.995,1,0.987,0.9935,0.9935
+"Random_Forest",1,1,1,1,1
+"Gradient_Boosting",0.995,1,0.987,0.9935,1

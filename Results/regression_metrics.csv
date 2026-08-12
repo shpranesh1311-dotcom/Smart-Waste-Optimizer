@@ -1,0 +1,4 @@
+"Model","RMSE","MAE","R_Squared"
+"Linear_Regression",312.7292,197.3569,0.9698
+"Random_Forest_Regressor",297.0866,156.4354,0.974
+"Gradient_Boosting_Regressor",254.5639,164.3026,0.9805

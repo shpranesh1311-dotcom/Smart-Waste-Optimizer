@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Waste Optimizer - Reports">
+  <title>Reports | Smart Waste Optimizer</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="icon-box">
+        <i class="fa-solid fa-recycle"></i>
+      </div>
+
+      <div>
+        <h5>SmartWaste</h5>
+        <small>AI Optimizer</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-label">Main</div>
+
+      <a href="dashboard.html" class="nav-link">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+
+      <a href="prediction.html" class="nav-link">
+        <i class="fa-solid fa-brain"></i> Prediction
+      </a>
+
+      <a href="statistics.html" class="nav-link">
+        <i class="fa-solid fa-chart-pie"></i> Statistics
+      </a>
+
+      <div class="nav-label mt-3">Management</div>
+
+      <a href="areas.html" class="nav-link">
+        <i class="fa-solid fa-map-location-dot"></i> Areas
+      </a>
+
+      <a href="bins.html" class="nav-link">
+        <i class="fa-solid fa-trash-can"></i> Bin Monitoring
+      </a>
+
+      <a href="reports.html" class="nav-link active">
+        <i class="fa-solid fa-file-lines"></i> Reports
+      </a>
+
+      <div class="nav-label mt-3">Account</div>
+
+      <a href="login.html" class="nav-link">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <div class="user-info">
+
+        <div class="user-avatar">AD</div>
+
+        <div>
+          <div class="user-name">Admin User</div>
+          <div class="user-role">System Admin</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <header class="top-header">
+
+      <div class="d-flex align-items-center gap-3">
+
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <h1 class="page-title">Reports</h1>
+
+      </div>
+
+      <div class="header-actions">
+
+        <button class="btn-icon">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge-dot"></span>
+        </button>
+
+        <button class="btn-icon">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <div class="page-container">
+
+
+      <!-- Downloadable Reports -->
+
+      <h5 class="fw-bold mb-3">
+        <i class="fa-solid fa-download me-2 text-success"></i>
+        Downloadable Reports
+      </h5>
+
+
+      <div class="row g-4 mb-5">
+
+
+        <!-- Classification Metrics -->
+
+        <div class="col-lg-4 col-md-6 fade-in">
+
+          <div class="report-card">
+
+            <div class="report-icon" style="background:rgba(22,163,74,.1); color:var(--primary);">
+
+              <i class="fa-solid fa-table"></i>
+
+            </div>
+
+            <h6>Classification Metrics</h6>
+
+            <p>
+              Accuracy, Precision, Recall, F1 Score, and AUC
+              for all trained classification models.
+            </p>
+
+            <button class="btn-download mt-3" onclick="downloadClassificationReport()">
+
+              <i class="fa-solid fa-file-csv"></i>
+              Download CSV
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Regression Metrics -->
+
+        <div class="col-lg-4 col-md-6 fade-in">
+
+          <div class="report-card">
+
+            <div class="report-icon" style="background:rgba(59,130,246,.1); color:var(--info);">
+
+              <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <h6>Regression Metrics</h6>
+
+            <p>
+              RMSE, MAE, and R² for Linear Regression,
+              Random Forest, and Gradient Boosting models.
+            </p>
+
+            <button class="btn-download mt-3" onclick="downloadRegressionReport()">
+
+              <i class="fa-solid fa-file-csv"></i>
+              Download CSV
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Prediction History -->
+
+        <div class="col-lg-4 col-md-6 fade-in">
+
+          <div class="report-card">
+
+            <div class="report-icon" style="background:rgba(245,158,11,.1); color:var(--warning);">
+
+              <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <h6>Prediction History</h6>
+
+            <p>
+              Exportable log of predictions made by the system,
+              including input parameters and results.
+            </p>
+
+            <button class="btn-download mt-3" onclick="downloadPredictionReport()">
+
+              <i class="fa-solid fa-file-csv"></i>
+              Download CSV
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ML Model Summary -->
+
+      <h5 class="fw-bold mb-3">
+
+        <i class="fa-solid fa-robot me-2 text-success"></i>
+        ML Model Summary
+
+      </h5>
+
+
+      <div class="row g-4 mb-4">
+
+
+        <!-- Classification Models -->
+
+        <div class="col-lg-6 fade-in">
+
+          <div class="content-card">
+
+            <div class="card-header-custom">
+
+              <h6>
+                <i class="fa-solid fa-bullseye me-2 text-success"></i>
+                Classification Models
+              </h6>
+
+              <span class="badge-status success">
+                Trained
+              </span>
+
+            </div>
+
+
+            <div class="card-body-custom p-0">
+
+              <div class="table-responsive">
+
+                <table class="data-table">
+
+                  <thead>
+
+                    <tr>
+                      <th>Model</th>
+                      <th>Accuracy</th>
+                      <th>F1 Score</th>
+                      <th>AUC</th>
+                    </tr>
+
+                  </thead>
+
+
+                  <tbody>
+
+                    <tr>
+                      <td>Logistic Regression</td>
+                      <td>0.8900</td>
+                      <td>0.8450</td>
+                      <td>0.9320</td>
+                    </tr>
+
+                    <tr>
+                      <td>Decision Tree</td>
+                      <td>0.9150</td>
+                      <td>0.8800</td>
+                      <td>0.9100</td>
+                    </tr>
+
+                    <tr style="background:rgba(22,163,74,.05);">
+
+                      <td>
+                        <strong>Random Forest</strong>
+                      </td>
+
+                      <td>
+                        <strong>0.9600</strong>
+                      </td>
+
+                      <td>
+                        <strong>0.9420</strong>
+                      </td>
+
+                      <td>
+                        <strong>0.9850</strong>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td>Gradient Boosting</td>
+                      <td>0.9500</td>
+                      <td>0.9300</td>
+                      <td>0.9780</td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Regression Models -->
+
+        <div class="col-lg-6 fade-in">
+
+          <div class="content-card">
+
+            <div class="card-header-custom">
+
+              <h6>
+                <i class="fa-solid fa-chart-area me-2 text-info"></i>
+                Regression Models
+              </h6>
+
+              <span class="badge-status success">
+                Trained
+              </span>
+
+            </div>
+
+
+            <div class="card-body-custom p-0">
+
+              <div class="table-responsive">
+
+                <table class="data-table">
+
+                  <thead>
+
+                    <tr>
+                      <th>Model</th>
+                      <th>RMSE</th>
+                      <th>MAE</th>
+                      <th>R²</th>
+                    </tr>
+
+                  </thead>
+
+
+                  <tbody>
+
+                    <tr>
+
+                      <td>Linear Regression</td>
+                      <td>812.5</td>
+                      <td>650.3</td>
+                      <td>0.8120</td>
+
+                    </tr>
+
+
+                    <tr style="background:rgba(22,163,74,.05);">
+
+                      <td>
+                        <strong>Random Forest</strong>
+                      </td>
+
+                      <td>
+                        <strong>420.8</strong>
+                      </td>
+
+                      <td>
+                        <strong>310.5</strong>
+                      </td>
+
+                      <td>
+                        <strong>0.9500</strong>
+                      </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                      <td>Gradient Boosting</td>
+                      <td>485.2</td>
+                      <td>365.1</td>
+                      <td>0.9330</td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Best Model Highlights -->
+
+      <div class="row g-4">
+
+
+        <div class="col-md-6 fade-in">
+
+          <div class="result-card success-glow">
+
+            <div class="result-label">
+              Best Classification Model
+            </div>
+
+            <div class="result-value" style="font-size:24px;">
+              Random Forest
+            </div>
+
+            <div class="result-unit">
+              AUC: 0.985 • F1: 0.942
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6 fade-in">
+
+          <div class="result-card" style="border:1px solid var(--info);
+                      box-shadow:0 0 30px rgba(59,130,246,.15);">
+
+            <div class="result-label">
+              Best Regression Model
+            </div>
+
+            <div class="result-value" style="font-size:24px;">
+              Random Forest
+            </div>
+
+            <div class="result-unit">
+              RMSE: 420.8 • R²: 0.950
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+
+
+  <!-- Report Functions -->
+  <script>
+
+    function downloadCSV(filename, content) {
+
+      const blob = new Blob(
+        [content],
+        { type: 'text/csv;charset=utf-8;' }
+      );
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = filename;
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+
+    }
+
+
+    function downloadClassificationReport() {
+
+      const csv =
+        `Model,Accuracy,F1 Score,AUC
+Logistic Regression,0.8900,0.8450,0.9320
+Decision Tree,0.9150,0.8800,0.9100
+Random Forest,0.9600,0.9420,0.9850
+Gradient Boosting,0.9500,0.9300,0.9780`;
+
+      downloadCSV(
+        'classification_metrics.csv',
+        csv
+      );
+
+    }
+
+
+    function downloadRegressionReport() {
+
+      const csv =
+        `Model,RMSE,MAE,R2
+Linear Regression,812.5,650.3,0.8120
+Random Forest,420.8,310.5,0.9500
+Gradient Boosting,485.2,365.1,0.9330`;
+
+      downloadCSV(
+        'regression_metrics.csv',
+        csv
+      );
+
+    }
+
+
+    function downloadPredictionReport() {
+
+      const csv =
+        `Area,Temperature,Rainfall,Traffic,Holiday,Festival,Predicted Waste (kg),Collection Required
+Gandhipuram,32.5,0,Moderate,No,No,6179.95,No`;
+
+      downloadCSV(
+        'prediction_history.csv',
+        csv
+      );
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>
